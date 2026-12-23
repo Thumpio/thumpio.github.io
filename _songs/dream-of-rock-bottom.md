@@ -1,5 +1,5 @@
 ---
-title: Dream of Rock Bottom
+title: Dreams of Rock Bottom
 date: 2026-12-23
 album: Taking Long Showers
 track: 7
