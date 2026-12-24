@@ -4,6 +4,7 @@ date: 2026-12-23
 album: Taking Long Showers
 track: 7
 bonus_track: true
+preview_mp3: https://assets.susybaka.dev/share/thumpi/dreams_of_rock_bottom.mp3
 published: true
 lyrics: |-
   I just kinda wanna know
