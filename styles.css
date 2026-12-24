@@ -334,7 +334,7 @@ p {
 }
 
 .social-buttons a,
-.fake-button,
+.fake-button:not([hidden]),
 .song-links a {
   display: inline-block;
   padding: 8px 11px;
@@ -362,6 +362,20 @@ p {
   transform: rotate(1deg);
 }
 
+button.fake-button {
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+button.fake-button:hover,
+button.fake-button:focus-visible,
+.album-title:hover,
+.album-title:focus-visible {
+  background: var(--sun);
+  outline: 2px dotted var(--border);
+  outline-offset: 2px;
+}
+
 .stamp {
   display: inline-block;
   margin: 6px 6px 0 0;
@@ -380,15 +394,13 @@ p {
 }
 
 .song-list,
-.post-list,
-.cool-list {
+.post-list {
   margin: 0;
   padding-left: 1.4rem;
   line-height: 1.75;
 }
 
-.song-list li::marker,
-.cool-list li::marker {
+.theme-cool .post-list li::marker {
   content: "♪ ";
 }
 
@@ -411,10 +423,15 @@ p {
 .song-meta {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px 14px;
   margin: 6px 0 10px;
   font-family: "Courier New", Courier, monospace;
   font-size: 13px;
+}
+
+.song-meta .stamp {
+  margin: 0;
 }
 
 .song-player {
@@ -458,20 +475,69 @@ p {
 }
 
 
+.catalog {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.album-nav {
+  position: sticky;
+  top: 12px;
+  flex: 0 0 14.5rem;
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  padding: 12px;
+  border: 1px dashed var(--border);
+  background: var(--paper-solid);
+  font-family: "Courier New", Courier, monospace;
+}
+
+.album-nav h3 {
+  margin: 0 0 8px;
+}
+
+.album-links a {
+  display: block;
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.album-nav select {
+  display: none;
+}
+
+.album-nav button {
+  margin: 12px 0 4px;
+}
+
+.album-list {
+  flex: 1;
+  min-width: 0;
+}
+
+.album-group,
+.song-card,
+.catalog {
+  scroll-margin-top: 12px;
+}
+
 .album-group {
-  margin: 22px 0 30px;
-  padding-top: 8px;
   border-top: 1px dotted var(--border);
 }
 
-.album-group:first-of-type {
-  margin-top: 18px;
-}
-
 .album-title {
-  margin: 0 0 8px;
+  padding: 12px 6px;
+  cursor: pointer;
   font-size: 22px;
   font-family: Georgia, "Times New Roman", serif;
+  font-weight: bold;
+}
+
+.album-count {
+  display: inline-block;
+  font: normal 13px "Courier New", Courier, monospace;
+  margin-left: 8px;
 }
 
 .album-description {
@@ -492,13 +558,38 @@ p {
 }
 
 .track-number {
+  flex: none;
   font-family: "Courier New", Courier, monospace;
   font-size: 0.8em;
   opacity: 0.8;
 }
 
+.theme-thoughts .post-list {
+  padding-left: 2.5rem;
+}
+
 .post-list li {
   margin-bottom: 16px;
+}
+
+.random-thought {
+  margin-bottom: 16px;
+}
+
+.music-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  font-family: "Courier New", Courier, monospace;
+  margin: 12px 0;
+}
+
+.album-list,
+.post-list,
+.post-entry,
+.post-body {
+  overflow-wrap: anywhere;
 }
 
 .post-date {
@@ -511,6 +602,18 @@ p {
 .post-body {
   max-width: 70ch;
 }
+
+.post-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.theme-bio .post-body {
+  max-width: none;
+}
+
+.theme-bio .post-body > :first-child { margin-top: 0; }
+.theme-bio .post-body > :last-child { margin-bottom: 0; }
 
 .lyrics-entry {
   margin: 0 0 24px;
@@ -600,5 +703,60 @@ footer {
 
   .hero-title {
     letter-spacing: -0.05em;
+  }
+
+  .catalog {
+    display: block;
+  }
+
+  .album-nav:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    top: 0;
+    z-index: 1;
+    padding: 8px;
+    margin-bottom: 12px;
+  }
+
+  .album-nav h3,
+  .album-links {
+    display: none;
+  }
+
+  .album-nav select {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    padding: 8px 4px;
+    color: var(--link);
+    background: white;
+    border: 1px solid var(--border);
+    font: inherit;
+  }
+
+  .album-nav button {
+    margin: 0;
+    padding: 8px 6px;
+    font-size: 14px;
+    transform: none;
+  }
+
+  .album-group,
+  .song-card {
+    scroll-margin-top: 68px;
+  }
+}
+
+@media (max-width: 480px) {
+  .album-count {
+    display: block;
+    margin: 4px 0 0 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

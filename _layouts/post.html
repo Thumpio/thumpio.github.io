@@ -3,11 +3,19 @@ layout: default
 ---
 <main>
   <article class="panel post-entry">
-    <p class="post-date">{{ page.date | date: "%d-%m-%Y" }}</p>
-    <h2>{{ page.title }}</h2>
+    <time class="post-date" datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%d-%m-%Y" }}</time>
+    <h2>{{ page.title | escape }}</h2>
+    {% if page.collection == "cool_music" %}
+      {% include music-link.html entry=page %}
+    {% endif %}
     <div class="post-body">
       {{ content }}
     </div>
-    <p class="back-link"><a href="{{ '/thoughts/' | relative_url }}">back to thoughts</a></p>
+    {% if page.collection == "cool_music" %}
+      <p class="back-link"><a href="{{ '/cool-music/' | relative_url }}">back to cool music</a></p>
+    {% else %}
+      <p class="back-link"><a href="{{ '/thoughts/' | relative_url }}">back to thoughts</a></p>
+      {% include random-thought.html %}
+    {% endif %}
   </article>
 </main>

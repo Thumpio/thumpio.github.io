@@ -1,0 +1,10 @@
+{% assign link = include.entry.music_url | strip %}
+{% assign https = link | slice: 0, 8 %}
+{% assign http = link | slice: 0, 7 %}
+<p class="music-info">
+  {% if include.entry.artist %}<span>{{ include.entry.artist | escape }}</span>{% endif %}
+  {% if https == "https://" or http == "http://" %}
+    <a class="fake-button" href="{{ link | escape }}" target="_blank" rel="noopener noreferrer"
+       aria-label="listen to {{ include.entry.title | escape }} (opens in a new tab)">listen ↗</a>
+  {% endif %}
+</p>

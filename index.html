@@ -22,7 +22,10 @@ spotify_embed_url: "https://open.spotify.com/embed/artist/3N4KMSBGf8lmOPuNRxXEVy
     {% if latest_song %}
       <div class="latest-song">
         <h3>latest song</h3>
-        <p><a href="{{ latest_song.url | relative_url }}">{{ latest_song.title }}</a></p>
+        <p>
+          <a href="{{ latest_song.url | relative_url }}">{{ latest_song.title | escape }}</a>
+          {% if latest_song.bonus_track %}<span class="stamp">bonus track</span>{% endif %}
+        </p>
         {% include song-player.html song=latest_song show_missing=false %}
       </div>
     {% endif %}

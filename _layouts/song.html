@@ -3,12 +3,13 @@ layout: default
 ---
 <main>
   <article class="panel song-detail">
-    <h2>{{ page.title }}</h2>
+    <h2>{{ page.title | escape }}</h2>
 
     <p class="song-meta">
-      {% if page.album %}<span>release: {{ page.album }}</span>{% else %}<span>non-album track</span>{% endif %}
+      {% if page.album %}<span>release: {{ page.album | escape }}</span>{% else %}<span>non-album track</span>{% endif %}
       {% if page.track %}<span>track: {{ page.track }}</span>{% endif %}
       {% if page.date %}<span>date: {{ page.date | date: "%d-%m-%Y" }}</span>{% endif %}
+      {% if page.bonus_track %}<span class="stamp">bonus track</span>{% endif %}
     </p>
 
     {% include song-player.html song=page show_missing=true %}
@@ -27,6 +28,6 @@ layout: default
       </div>
     {% endif %}
 
-    <p class="back-link"><a href="{{ '/songs/' | relative_url }}">back to songs</a></p>
+    <p class="back-link"><a href="{{ '/songs/' | relative_url }}#track-{{ page.slug | escape }}">back to songs</a></p>
   </article>
 </main>

@@ -16,7 +16,10 @@ tagline: "This is where you will find the lyrics for the words I sing."
       {% for song in songs %}
         {% unless song.published == false %}
           <article class="lyrics-entry" id="{{ song.slug }}">
-            <h3><a href="{{ song.url | relative_url }}">{{ song.title }}</a></h3>
+            <h3>
+              <a href="{{ song.url | relative_url }}">{{ song.title | escape }}</a>
+              {% if song.bonus_track %}<span class="stamp">bonus track</span>{% endif %}
+            </h3>
             {% if song.lyrics %}
               <div class="lyrics-box">{{ song.lyrics | escape | newline_to_br }}</div>
             {% else %}

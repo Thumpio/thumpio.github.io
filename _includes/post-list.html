@@ -1,0 +1,13 @@
+<ol class="post-list" reversed>
+  {% for entry in include.entries %}
+    <li>
+      <time class="post-date" datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: "%d-%m-%Y" }}</time>
+      <a href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a>
+      {% if entry.collection == "cool_music" %}
+        {% include music-link.html entry=entry %}
+      {% endif %}
+      {% assign excerpt = entry.excerpt | strip_html | strip %}
+      {% if excerpt != "" %}<p>{{ excerpt | truncate: 140 | escape_once }}</p>{% endif %}
+    </li>
+  {% endfor %}
+</ol>

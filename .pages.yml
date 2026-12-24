@@ -3,6 +3,13 @@ media:
   output: /assets/uploads
   extensions: [png, jpg, jpeg, webp, gif, mp3, ogg, wav, flac]
 
+components:
+  external_link:
+    type: string
+    pattern:
+      regex: '^https?://[^\s/?#]+[^\s]*$'
+      message: Enter a full link starting with https:// or http://
+
 content:
   - name: thoughts
     label: Thoughts / blog
@@ -12,18 +19,95 @@ content:
       template: "{year}-{month}-{day}-{primary}.md"
       field: create
     format: yaml-frontmatter
+    view:
+      fields: [title, date]
+      default: { sort: date, order: desc }
     fields:
       - name: title
         label: Title
         type: string
         required: true
       - name: date
-        label: Date
+        label: Date posted
         type: date
         required: true
+        options:
+          time: true
       - name: body
         label: Text
         type: rich-text
+
+  - name: cool_music
+    label: Cool music
+    type: collection
+    path: _cool_music
+    filename:
+      template: "{primary}.md"
+      field: create
+    format: yaml-frontmatter
+    view:
+      fields: [title, artist, date]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: Song or album title
+        type: string
+        required: true
+      - name: artist
+        label: Artist
+        type: string
+      - name: date
+        label: Date posted
+        type: date
+        required: true
+        options:
+          time: true
+      - name: music_url
+        label: Link to the song or album
+        component: external_link
+        description: Paste the full share link from Spotify, YouTube, Bandcamp or another music site.
+        required: true
+      - name: body
+        label: What do you like about it?
+        type: rich-text
+      - name: published
+        label: Published
+        type: boolean
+        default: true
+
+  - name: bio
+    label: Bio
+    type: file
+    path: bio.md
+    format: yaml-frontmatter
+    fields:
+      - name: tagline
+        label: Short introduction under the bio heading
+        type: string
+      - name: body
+        label: Biography
+        type: rich-text
+        required: true
+
+  - name: albums
+    label: Albums
+    type: file
+    path: _data/albums.yml
+    list: true
+    fields:
+      - name: name
+        label: Album name
+        type: string
+        required: true
+        description: Use a unique name. If you rename an album, select it again on its songs.
+      - name: order
+        label: Display order
+        type: number
+        required: true
+        description: Lower numbers appear first. Empty albums stay hidden.
+      - name: description
+        label: Album description
+        type: text
 
   - name: songs
     label: Songs and lyrics
@@ -33,6 +117,8 @@ content:
       template: "{primary}.md"
       field: create
     format: yaml-frontmatter
+    view:
+      fields: [title, album, track, bonus_track]
     fields:
       - name: title
         label: Song title
@@ -43,10 +129,21 @@ content:
         type: date
       - name: album
         label: Album / release
-        type: string
+        type: reference
+        description: Add new releases in Albums first. Leave blank for a non-album track.
+        options:
+          collection: albums
+          value: "{fields.name}"
+          label: "{fields.name}"
+          search: fields.name
       - name: track
         label: Track number
         type: number
+      - name: bonus_track
+        label: Bonus track
+        type: boolean
+        default: false
+        description: Shows a bonus track badge. Keep the usual title and track number.
       - name: preview_mp3
         label: Preview MP3 URL
         type: string
@@ -58,19 +155,19 @@ content:
         type: string
       - name: bandcamp_url
         label: Bandcamp URL
-        type: string
+        component: external_link
       - name: spotify_url
         label: Spotify URL
-        type: string
+        component: external_link
       - name: youtube_url
         label: YouTube URL
-        type: string
+        component: external_link
       - name: soundcloud_url
         label: SoundCloud URL
-        type: string
+        component: external_link
       - name: bandcamp_embed_url
         label: Bandcamp embed URL
-        type: string
+        component: external_link
       - name: published
         label: Published
         type: boolean

@@ -1,8 +1,9 @@
 ---
-title: Choices (Bonus Track)
+title: Choices
 date: 2026-01-31
 album: Paper Mache
 track: 14
+bonus_track: true
 preview_mp3: https://assets.susybaka.dev/share/thumpi/choices.mp3
 bandcamp_url: https://thumpi.bandcamp.com/track/choices
 published: true

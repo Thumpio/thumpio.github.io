@@ -7,11 +7,34 @@ collections:
   songs:
     output: true
     permalink: /songs/:name/
+  cool_music:
+    output: true
+    permalink: /cool-music/:name/
 
 permalink: /thoughts/:year/:month/:day/:title/
 
 # These defaults keep the editable Markdown files small.
 defaults:
+  - scope:
+      path: "bio.md"
+    values:
+      layout: bio
+      title: bio
+      theme: theme-bio
+      nav: bio
+      hero_title: bio
+      tiny_note: "section: description of me"
+      permalink: /bio/
+  - scope:
+      path: ""
+      type: "cool_music"
+    values:
+      layout: post
+      theme: theme-cool
+      nav: cool
+      hero_title: cool music
+      tiny_note: "section: gem alert"
+      tagline: "Links to songs and albums that inspire me and I think are cool :)"
   - scope:
       path: ""
       type: "posts"

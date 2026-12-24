@@ -10,113 +10,45 @@ tagline: "A catalog and taste of original noise done by yours truly."
 <main>
   <section class="panel">
     <h2>songs</h2>
-    <p>Each song can have an external preview MP3, links, and a lyrics page. Audio files are meant to live outside GitHub, for example on the public file server.</p>
+    {% assign songs = site.songs | where_exp: "song", "song.published != false" %}
+    {% if songs.size > 0 %}
+      <p>Open an album to hear previews, then pick a song for lyrics and links.</p>
+      <div class="catalog" id="song-catalog">
+        <nav class="album-nav" aria-label="Album navigation" hidden>
+          <h3>jump to album</h3>
+          <div class="album-links"></div>
+          <select aria-label="Jump to album">
+            <option value="">albums</option>
+          </select>
+          <button type="button" class="fake-button">expand all</button>
+        </nav>
 
-    {% assign albums = site.data.albums | sort: "order" %}
+        <div class="album-list">
+          {% assign albums = site.data.albums | sort: "order" %}
+          {% for album in albums %}
+            {% assign tracks = songs | where: "album", album.name | sort: "track" %}
+            {% include album.html title=album.name description=album.description tracks=tracks %}
+          {% endfor %}
 
-    {% capture album_names %}
-      |{% for album in albums %}{{ album.name }}|{% endfor %}
-    {% endcapture %}
-
-    {% capture rendered_song_sections %}
-      {% comment %}
-        Albums are shown in the manual order defined in _data/albums.yml.
-        Songs inside albums are sorted by their song front matter "track" value.
-      {% endcomment %}
-      {% for album in albums %}
-        {% assign album_sorted_songs = site.songs | sort: "track" %}
-
-        {% capture album_items %}
-          {% for song in album_sorted_songs %}
-            {% if song.published != false and song.album == album.name %}
-              {% include song-list-item.html song=song %}
+          {% comment %}Keep singles and songs with an unknown release visible, newest first.{% endcomment %}
+          {% assign album_names = albums | map: "name" %}
+          {% assign singles = "" | split: "," %}
+          {% assign other = "" | split: "," %}
+          {% assign by_date = songs | sort: "date" | reverse %}
+          {% for song in by_date %}
+            {% if song.album == nil or song.album == "" %}
+              {% assign singles = singles | push: song %}
+            {% elsif album_names contains song.album %}
+              {% continue %}
+            {% else %}
+              {% assign other = other | push: song %}
             {% endif %}
           {% endfor %}
-        {% endcapture %}
-
-        {% assign album_items_clean = album_items | strip %}
-
-        {% if album_items_clean != "" %}
-          <section class="album-group" id="{{ album.name | slugify }}">
-            <h3 class="album-title">{{ album.name }}</h3>
-
-            {% if album.description %}
-              <p class="album-description">{{ album.description }}</p>
-            {% endif %}
-
-            <ol class="song-list song-cards album-song-list">
-              {{ album_items }}
-            </ol>
-          </section>
-        {% endif %}
-      {% endfor %}
-
-      {% comment %}
-        Songs with no album value are shown as non-album tracks.
-      {% endcomment %}
-      {% assign date_sorted_songs = site.songs | sort: "date" | reverse %}
-
-      {% capture loose_items %}
-        {% for song in date_sorted_songs %}
-          {% if song.published != false %}
-            {% if song.album == nil or song.album == "" %}
-              {% include song-list-item.html song=song %}
-            {% endif %}
-          {% endif %}
-        {% endfor %}
-      {% endcapture %}
-
-      {% assign loose_items_clean = loose_items | strip %}
-
-      {% if loose_items_clean != "" %}
-        <section class="album-group" id="non-album-tracks">
-          <h3 class="album-title">non-album tracks</h3>
-
-          <ol class="song-list song-cards album-song-list">
-            {{ loose_items }}
-          </ol>
-        </section>
-      {% endif %}
-
-      {% comment %}
-        Safety fallback: if a song has an album value that is not listed in _data/albums.yml,
-        show it here instead of silently hiding it from the songs page.
-      {% endcomment %}
-      {% capture unlisted_items %}
-        {% for song in date_sorted_songs %}
-          {% if song.published != false %}
-            {% if song.album and song.album != "" %}
-              {% assign album_lookup = song.album | prepend: "|" | append: "|" %}
-
-              {% unless album_names contains album_lookup %}
-                {% include song-list-item.html song=song %}
-              {% endunless %}
-            {% endif %}
-          {% endif %}
-        {% endfor %}
-      {% endcapture %}
-
-      {% assign unlisted_items_clean = unlisted_items | strip %}
-
-      {% if unlisted_items_clean != "" %}
-        <section class="album-group" id="unlisted-releases">
-          <h3 class="album-title">other releases</h3>
-
-          <p class="album-description">
-            These songs have an album name, but that album has not been added to <code>_data/albums.yml</code> yet.
-          </p>
-
-          <ol class="song-list song-cards album-song-list">
-            {{ unlisted_items }}
-          </ol>
-        </section>
-      {% endif %}
-    {% endcapture %}
-
-    {% assign rendered_song_sections_clean = rendered_song_sections | strip %}
-
-    {% if rendered_song_sections_clean != "" %}
-      {{ rendered_song_sections }}
+          {% include album.html title="non-album tracks" tracks=singles %}
+          {% include album.html title="other releases" id="unlisted-releases" tracks=other %}
+        </div>
+      </div>
+      <script src="{{ '/assets/albums.js' | relative_url }}" defer></script>
     {% else %}
       <p class="placeholder">No songs added yet.</p>
     {% endif %}

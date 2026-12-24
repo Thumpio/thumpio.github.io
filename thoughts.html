@@ -12,17 +12,9 @@ tagline: "Stuff from the recesses of my mind."
     <h2>thoughts</h2>
     <p>Stuff written down from the recesses of my mind.</p>
 
-    {% assign posts = site.posts | sort: "date" | reverse %}
-    {% if posts.size > 0 %}
-      <ol class="post-list">
-        {% for post in posts %}
-          <li>
-            <span class="post-date">{{ post.date | date: "%d-%m-%Y" }}</span>
-            <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-            {% if post.excerpt %}<p>{{ post.excerpt | strip_html | truncate: 140 }}</p>{% endif %}
-          </li>
-        {% endfor %}
-      </ol>
+    {% if site.posts.size > 0 %}
+      {% include random-thought.html %}
+      {% include post-list.html entries=site.posts %}
     {% else %}
       <p class="placeholder">No thoughts added yet.</p>
     {% endif %}

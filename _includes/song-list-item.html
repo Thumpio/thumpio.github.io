@@ -1,13 +1,14 @@
 {% assign song = include.song %}
-<li class="song-card album-song-card">
+<li class="song-card album-song-card" id="track-{{ song.slug | escape }}">
   <h3>
     {% if song.track %}<span class="track-number">{{ song.track }}.</span>{% endif %}
-    <a href="{{ song.url | relative_url }}">{{ song.title }}</a>
+    <a href="{{ song.url | relative_url }}">{{ song.title | escape }}</a>
   </h3>
 
   <p class="song-meta">
-    {% if song.album %}<span>{{ song.album }}</span>{% else %}<span>non-album track</span>{% endif %}
+    {% if song.album %}<span>{{ song.album | escape }}</span>{% else %}<span>non-album track</span>{% endif %}
     {% if song.date %}<span>{{ song.date | date: "%d-%m-%Y" }}</span>{% endif %}
+    {% if song.bonus_track %}<span class="stamp">bonus track</span>{% endif %}
   </p>
 
   {% include song-player.html song=song show_missing=true %}
