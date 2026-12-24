@@ -3,6 +3,10 @@ description: A small old-school website for Thumpi.
 url: "https://thumpi.me"
 baseurl: ""
 
+# Published songs can have a release date ahead of the build date.
+# Generate their linked pages too. Use published: false to hold back a draft.
+future: true
+
 collections:
   songs:
     output: true

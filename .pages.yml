@@ -34,6 +34,11 @@ content:
       - name: body
         label: Text
         type: rich-text
+      - name: published
+        label: Published
+        type: boolean
+        default: true
+        description: Turn off to keep this off the site. The date only controls ordering and display.
 
   - name: cool_music
     label: Cool music
@@ -70,6 +75,7 @@ content:
         label: Published
         type: boolean
         default: true
+        description: Turn off to keep this off the site. The date only controls ordering and display.
 
   - name: bio
     label: Bio
@@ -119,8 +125,9 @@ content:
         type: string
         required: true
       - name: date
-        label: Release / publish date
+        label: Release date
         type: date
+        description: Published songs appear on the site even before this date.
       - name: album
         label: Album / release
         type: reference
