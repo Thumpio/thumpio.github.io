@@ -1,18 +1,19 @@
-# Controls the manual order of album/release groups on /songs/.
-# The `name` value must match the `album` field in the matching song files.
-# Smaller `order` numbers appear first.
-
-- name: "My Idea of Fun"
+- name: My Idea of Fun
   order: 1
-  
-- name: "Dreaming in Daylight"
+  description: An album about wasting your time, people I love, and people I hate.
+- name: Dreaming in Daylight
   order: 2
-
-- name: "Another Town"
+  description: >-
+    An album about temporary light; warm, convincing, and gone before you can
+    tell if it was real.
+- name: Another Town
   order: 3
-
-- name: "Paper Mache"
+  description: An album about love, hatred and leaving.
+- name: Paper Mache
   order: 4
-
-- name: "Taking Long Showers"
+  description: >-
+    An album about looking ahead whilst being uncertain of what's to come. The
+    future is so uncertain it almost scares me to death.
+- name: Taking Long Showers
   order: 5
+  description: An EP about melancholy, misery and... plants, for some reason!
