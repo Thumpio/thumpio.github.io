@@ -15,9 +15,7 @@ content:
     label: Thoughts / blog
     type: collection
     path: _posts
-    filename:
-      template: "{year}-{month}-{day}-{primary}.md"
-      field: create
+    filename: "{year}-{month}-{day}-{primary}.md"
     format: yaml-frontmatter
     view:
       fields: [title, date]
@@ -41,9 +39,7 @@ content:
     label: Cool music
     type: collection
     path: _cool_music
-    filename:
-      template: "{primary}.md"
-      field: create
+    filename: "{primary}.md"
     format: yaml-frontmatter
     view:
       fields: [title, artist, date]
@@ -113,9 +109,7 @@ content:
     label: Songs and lyrics
     type: collection
     path: _songs
-    filename:
-      template: "{primary}.md"
-      field: create
+    filename: "{primary}.md"
     format: yaml-frontmatter
     view:
       fields: [title, album, track, bonus_track]
@@ -130,7 +124,7 @@ content:
       - name: album
         label: Album / release
         type: reference
-        description: Add new releases in Albums first. Leave blank for a non-album track.
+        description: Add new releases in Albums first. Leave blank for a single.
         options:
           collection: albums
           value: "{fields.name}"

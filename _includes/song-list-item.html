@@ -6,7 +6,7 @@
   </h3>
 
   <p class="song-meta">
-    {% if song.album %}<span>{{ song.album | escape }}</span>{% else %}<span>non-album track</span>{% endif %}
+    <span>{{ song.album | default: "single" | escape }}</span>
     {% if song.date %}<span>{{ song.date | date: "%d-%m-%Y" }}</span>{% endif %}
     {% if song.bonus_track %}<span class="stamp">bonus track</span>{% endif %}
   </p>

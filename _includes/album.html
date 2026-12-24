@@ -1,7 +1,11 @@
 {% if include.tracks.size > 0 %}
-  {% assign album_id = include.title | slugify %}
+  {% assign album_id = include.id | default: include.title | slugify %}
+  {% if page.nav == "lyrics" %}
+    {% comment %}Keep existing song anchors unique even on self-titled albums.{% endcomment %}
+    {% assign album_id = album_id | prepend: "album-" %}
+  {% endif %}
   {% assign bonus_count = include.tracks | where: "bonus_track", true | size %}
-  <details class="album-group" id="{{ include.id | default: album_id }}">
+  <details class="album-group" id="{{ album_id }}">
     <summary class="album-title">
       <span class="album-name">{{ include.title | escape }}</span>
       <span class="album-count">
@@ -12,11 +16,27 @@
     {% if include.description %}
       <p class="album-description">{{ include.description | escape | newline_to_br }}</p>
     {% endif %}
-    <ol class="song-list song-cards album-song-list">
-      {% for track in include.tracks %}
-        {% include song-list-item.html song=track %}
+    {% if page.nav == "lyrics" %}
+      {% for song in include.tracks %}
+        <article class="lyrics-entry" id="{{ song.slug | escape }}">
+          <h3>
+            <a href="{{ song.url | relative_url }}">{{ song.title | escape }}</a>
+            {% if song.bonus_track %}<span class="stamp">bonus track</span>{% endif %}
+          </h3>
+          {% if song.lyrics %}
+            <div class="lyrics-box">{{ song.lyrics | escape | newline_to_br }}</div>
+          {% else %}
+            <p class="placeholder">lyrics not added yet.</p>
+          {% endif %}
+        </article>
       {% endfor %}
-    </ol>
+    {% else %}
+      <ol class="song-list song-cards album-song-list">
+        {% for track in include.tracks %}
+          {% include song-list-item.html song=track %}
+        {% endfor %}
+      </ol>
+    {% endif %}
     <p class="back-link"><a href="#song-catalog">back to albums</a></p>
   </details>
 {% endif %}

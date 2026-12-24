@@ -1,0 +1,44 @@
+{% assign songs = site.songs | where_exp: "song", "song.published != false" %}
+{% if songs.size > 0 %}
+  {% if page.nav == "songs" %}
+    <p>Open an album to hear previews, then pick a song for lyrics and links.</p>
+  {% endif %}
+  <div class="catalog" id="song-catalog">
+    <nav class="album-nav" aria-label="Album navigation" hidden>
+      <h3>jump to album</h3>
+      <div class="album-links"></div>
+      <select aria-label="Jump to album">
+        <option value="">albums</option>
+      </select>
+      <button type="button" class="fake-button">expand all</button>
+    </nav>
+
+    <div class="album-list">
+      {% assign albums = site.data.albums | sort: "order" %}
+      {% for album in albums %}
+        {% assign tracks = songs | where: "album", album.name | sort: "track" %}
+        {% include album.html title=album.name description=album.description tracks=tracks %}
+      {% endfor %}
+
+      {% comment %}Keep singles and songs with an unknown release visible, newest first.{% endcomment %}
+      {% assign album_names = albums | map: "name" %}
+      {% assign singles = "" | split: "," %}
+      {% assign other = "" | split: "," %}
+      {% assign by_date = songs | sort: "date" | reverse %}
+      {% for song in by_date %}
+        {% if song.album == nil or song.album == "" %}
+          {% assign singles = singles | push: song %}
+        {% elsif album_names contains song.album %}
+          {% continue %}
+        {% else %}
+          {% assign other = other | push: song %}
+        {% endif %}
+      {% endfor %}
+      {% include album.html title="singles" tracks=singles %}
+      {% include album.html title="other releases" id="unlisted-releases" tracks=other %}
+    </div>
+  </div>
+  <script src="{{ '/assets/albums.js' | relative_url }}" defer></script>
+{% else %}
+  <p class="placeholder">No songs added yet.</p>
+{% endif %}

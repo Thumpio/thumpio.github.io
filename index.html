@@ -18,17 +18,21 @@ spotify_embed_url: "https://open.spotify.com/embed/artist/3N4KMSBGf8lmOPuNRxXEVy
       New YouTube uploads every "whenever I feel like it" and new music whenever I write it.
     </p>
 
-    {% assign latest_song = site.songs | sort: "date" | reverse | first %}
-    {% if latest_song %}
+    {% assign songs = site.songs | where_exp: "song", "song.published != false" | sort: "date" | reverse %}
+    {% for latest_song in songs %}
+      {% capture player %}{% include song-player.html song=latest_song show_missing=false %}{% endcapture %}
+      {% assign player = player | strip %}
+      {% if player == "" %}{% continue %}{% endif %}
       <div class="latest-song">
         <h3>latest song</h3>
         <p>
           <a href="{{ latest_song.url | relative_url }}">{{ latest_song.title | escape }}</a>
           {% if latest_song.bonus_track %}<span class="stamp">bonus track</span>{% endif %}
         </p>
-        {% include song-player.html song=latest_song show_missing=false %}
+        {{ player }}
       </div>
-    {% endif %}
+      {% break %}
+    {% endfor %}
   </section>
 
   <aside class="panel socials-panel">

@@ -9,7 +9,7 @@
 {% assign soundcloud_url = song.soundcloud_url | default: "" | strip %}
 {% assign bandcamp_embed_url = song.bandcamp_embed_url | default: "" | strip %}
 
-<div class="song-player">
+{% capture controls %}
   {% if preview_mp3 != "" or preview_ogg != "" or preview_wav != "" %}
     <audio controls preload="none">
       {% if preview_mp3 != "" %}<source src="{{ preview_mp3 | escape }}" type="audio/mpeg">{% endif %}
@@ -25,10 +25,16 @@
     <iframe class="bandcamp-embed" src="{{ bandcamp_embed_url | escape }}" seamless title="{{ song.title | escape }} on Bandcamp"></iframe>
   {% endif %}
 
-  <div class="song-links">
-    {% if bandcamp_url != "" %}<a href="{{ bandcamp_url | escape }}">Bandcamp</a>{% endif %}
-    {% if spotify_url != "" %}<a href="{{ spotify_url | escape }}">Spotify</a>{% endif %}
-    {% if youtube_url != "" %}<a href="{{ youtube_url | escape }}">YouTube</a>{% endif %}
-    {% if soundcloud_url != "" %}<a href="{{ soundcloud_url | escape }}">SoundCloud</a>{% endif %}
-  </div>
-</div>
+  {% if bandcamp_url != "" or spotify_url != "" or youtube_url != "" or soundcloud_url != "" %}
+    <div class="song-links">
+      {% if bandcamp_url != "" %}<a href="{{ bandcamp_url | escape }}">Bandcamp</a>{% endif %}
+      {% if spotify_url != "" %}<a href="{{ spotify_url | escape }}">Spotify</a>{% endif %}
+      {% if youtube_url != "" %}<a href="{{ youtube_url | escape }}">YouTube</a>{% endif %}
+      {% if soundcloud_url != "" %}<a href="{{ soundcloud_url | escape }}">SoundCloud</a>{% endif %}
+    </div>
+  {% endif %}
+{% endcapture %}
+{% assign controls = controls | strip %}
+{% if controls != "" %}
+  <div class="song-player">{{ controls }}</div>
+{% endif %}

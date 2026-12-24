@@ -44,7 +44,8 @@ updateToggle();
 function revealTarget() {
   let target;
   try {
-    target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const id = decodeURIComponent(location.hash.slice(1));
+    target = document.getElementById(id === "non-album-tracks" ? "singles" : id);
   } catch {
     return; // Ignore malformed URL fragments.
   }

@@ -518,6 +518,7 @@ button.fake-button:focus-visible,
 
 .album-group,
 .song-card,
+.lyrics-entry,
 .catalog {
   scroll-margin-top: 12px;
 }
@@ -743,7 +744,8 @@ footer {
   }
 
   .album-group,
-  .song-card {
+  .song-card,
+  .lyrics-entry {
     scroll-margin-top: 68px;
   }
 }

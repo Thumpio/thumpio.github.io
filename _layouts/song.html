@@ -6,7 +6,7 @@ layout: default
     <h2>{{ page.title | escape }}</h2>
 
     <p class="song-meta">
-      {% if page.album %}<span>release: {{ page.album | escape }}</span>{% else %}<span>non-album track</span>{% endif %}
+      {% if page.album and page.album != "" %}<span>release: {{ page.album | escape }}</span>{% else %}<span>single</span>{% endif %}
       {% if page.track %}<span>track: {{ page.track }}</span>{% endif %}
       {% if page.date %}<span>date: {{ page.date | date: "%d-%m-%Y" }}</span>{% endif %}
       {% if page.bonus_track %}<span class="stamp">bonus track</span>{% endif %}

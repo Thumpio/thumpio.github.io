@@ -10,26 +10,6 @@ tagline: "This is where you will find the lyrics for the words I sing."
 <main>
   <section class="panel">
     <h2>lyrics</h2>
-
-    {% assign songs = site.songs | sort: "title" %}
-    {% if songs.size > 0 %}
-      {% for song in songs %}
-        {% unless song.published == false %}
-          <article class="lyrics-entry" id="{{ song.slug }}">
-            <h3>
-              <a href="{{ song.url | relative_url }}">{{ song.title | escape }}</a>
-              {% if song.bonus_track %}<span class="stamp">bonus track</span>{% endif %}
-            </h3>
-            {% if song.lyrics %}
-              <div class="lyrics-box">{{ song.lyrics | escape | newline_to_br }}</div>
-            {% else %}
-              <p class="placeholder">lyrics not added yet.</p>
-            {% endif %}
-          </article>
-        {% endunless %}
-      {% endfor %}
-    {% else %}
-      <p class="placeholder">No lyrics added yet.</p>
-    {% endif %}
+    {% include catalog.html %}
   </section>
 </main>
